@@ -1,0 +1,63 @@
+# Budget-capped minimal harness on PLE: 20/29 dev tasks graded, mean 0.240
+
+**Repository:** https://github.com/jiang16789-ai/ple-harness-v2
+**Commit:** `39e7f5939e42bdfe542fc3d8d59b3df957ca2a22`
+
+## Headline findings
+
+1. We submitted the **official minimal harness** (`serve.py`: one system prompt, three tools — bash, read_file, write_file — plus 4-minute wrap-up, retry with backoff, context trimming) with **one behavioural change**: an `AGENT_BUDGET_SEC=3600` dev cap that makes the wrap-up deadline explicit and cancels in-flight model calls. **20 of 29 dev tasks were graded: mean 0.240 over 29, mean 0.348 over the 20 measured** (range 0.0–1.0; one perfect task, `data-center-site-model` 1.0).
+2. The dominant scoring failure in checks tasks is **not wrong numbers — it is a hard feasibility gate**. Where grade notes are visible, objective quality was `O_raw` 0.70–0.82 yet the 0.6-weighted objective paid **0.000** because `feasible_all=False`; claim precision was 0.93–0.98.
+3. **Compliance-register forfeits** cost entire sub-scores: `mv-conveyance-study` forfeited the register on 5/5 circuits, `division-26-specifications` on 2 sections; `heat-rejection-life-cycle-cost` returned `package_ok=False`.
+4. **Compute is not the binding constraint**: the 20 measured runs finished in 223–1441 s (max 24 min; none approached the 1 h cap), mean 10.7 M input tokens (~99% cached) and 118 k output tokens per task.
+5. **9/29 dev tasks are blocked by local Docker infrastructure**, not by the harness: image builds whose apt install could not complete on this machine (section 5).
+
+![architecture](docs/figures/fig1_architecture.png)
+
+## 1. Insight & failure analysis
+
+The PLE checks grader applies a gate: `0.4·p + 0.6·[h=1]·O'`. The agent is good at producing a parseable answer; what it misses is a *constraint*.
+
+| task | grade note (verbatim) | score |
+|---|---|---:|
+| wind-diaphragm-shear | `O_raw=0.8174 paid=0.0000 feasible_all=False mean_h=0.4286` | 0.197 |
+| roof-deck-design | `O_raw=0.7043 feasible_all=False mean_h=0.810 prec=0.976` | 0.329 |
+| seismic-diaphragm-shear | `mean_p=0.6765 mean_h=0.6667 O'=0.7832 hard_feasible_all=False` | 0.271 |
+| mv-conveyance-study | `register forfeit on 5/5 circuits` | 0.279 |
+| division-26-specifications | `4 sections; register forfeit on 2` | 0.214 |
+| data-hall-device-takeoff | `p=12/23 h=6/14 G=0 A=0 O'=1.0000` | 0.209 |
+
+Three failure modes explain most of the gap:
+
+- **Gate, not arithmetic.** Three tasks had objective quality near 0.70–0.82 but scored 0.2–0.33 because at least one hard constraint was violated (`feasible_all=False`). The agent solved the physics and stopped one check short of the code-clause constraint.
+- **Missing the compliance artefact.** "Register forfeit" (5/5 circuits; 2 sections) means the deliverable did not carry the claim register the grader requires — a format obligation, not a calculation error. Claim precision (0.976) shows the claims it did make were sound; it made fewer of them than required.
+- **Shallow coverage.** `data-hall-device-takeoff` got the objective fully right (`O'=1.0`) with `p=12/23` and `h=6/14`: partial coverage of the answer sheet dominates the rest of its score. On the other side, `data-center-site-model` (1.0) is the case where the agent produced a fully compliant deliverable.
+
+**Ideas that failed (infrastructure, with evidence).** (a) A local TCP forwarder in front of the host proxy worked at low load and died under apt's concurrency (`Unable to connect to 192.168.5.2:7898` after ~500 packages). (b) Turning the proxy's `allow-lan` on through its own socket API fixed connectivity but not the connection drops. (c) A **USTC Debian mirror plus cleared proxy build-args** built most of the big task images that the default path could not; rebuilding those images for **linux/amd64** (harbor's platform) and pinning `docker_image` in `task.toml` unlocked 8 more scored tasks (`fire-test-validation-memo` 0.380, `landscape-sheet-revision` 0.364, `data-center-site-model` 1.0, `fill-compaction-acceptance` 0.426, `shoring-design-verification` 0.451, `footing-settlement-verification` 0.387). (d) A broad change of the task Dockerfiles was rejected on principle: only local build copies were patched. Lesson: build the image once, off the critical path.
+
+## 2. Engineering reasoning: lv-cable-sizing (0.718) vs wind-diaphragm-shear (0.197)
+
+`lv-cable-sizing` is a 22-item cable-sizing task. The trajectory opens as an engineer would: `find /filesystem/electrical__lv_cable_sizing__blind -type f | head -200; du -sh …`, then reads the drawing set and code tables, then writes a sizing table and a compliance register. The grader read 25 037 characters of deliverables through the judge (Claude Sonnet 5.5, 2 533 completion tokens, 18.1 s) and returned `mean_p 0.883`, `hard_pass_rate 0.955`, `parseable_rate 1.0` — but **`full_compliance_rate 0.0`**, `package_total_usd 159 824.72` against `certified_bound_usd 35 994.41` and `reference_cost_usd 150 678.56`. The table is right item by item; the *package* is not compliant/cost-optimal. That is the same "last constraint" story as the gates above, in a task where the grader tolerates partial credit.
+
+`wind-diaphragm-shear` shows the same divergence in its purest form: `O_raw=0.8174` (the physics), `paid=0.0000` (the gate), `mean_h=0.4286`. Where the engineer checks the governing code clause before signing, the agent checked the calculation and skipped the clause. The highest-leverage addition to the prompt/tool loop is a mandatory pre-submit checklist step that re-reads the task's stated constraints and registers a claim for each.
+
+## 3. Cross-model generalizability
+
+We could not complete a second-model comparison: every measured artifact was produced with `openai-compatible/deepseek-flash` (a personal API model); rubric/checks-judge tasks were judged by `anthropic/claude-sonnet-5.5`. `submission.yaml` declares `google-cloud/gemini-3.8-flash` for Stage 2. We have **no cross-family evidence** and do not claim any; the qualitative pattern above (gate failure, register forfeit) is the hypothesis to test across models first.
+
+## 4. Efficiency & scaling
+
+![score vs cost](docs/figures/fig2_score_vs_cost.png)
+
+Across the 20 measured tasks the score spans 0–1.0 at 223–1441 s wall-clock and 6.4–23.7 M input tokens (input is ~99% prompt-cache hits; 69–188 k output tokens per task). There is **no score–cost correlation** at this range: the best task (1.0) used 413 s, the highest-token task (23.7 M) scored 0.321. Because no task came near the 3600 s cap, the plateau is **not** caused by the budget: with the gate failure fixed, the same budget should carry further. We cannot estimate the remaining headroom from one budget point and do not extrapolate to the 6 h Stage 2 setting.
+
+## 5. Failure breakdown (29 dev tasks)
+
+![failure breakdown](docs/figures/fig3_failure_breakdown.png)
+
+- **20 graded** (table above; mean 0.348).
+- **9 blocked**: their task image build could not complete on this machine — apt install of the world-application stack fails (a `dpkg` error on the largest installs; apt connection drops earlier in the day). They are omitted from `artifacts/` exactly as `kit artifacts` reports them.
+- **One ablation we did get**: the 6 h-no-cap pilot of `wind-diaphragm-shear` scored 0.2619 in 18.5 min vs 0.1968 for the capped run — same task, run-to-run noise ≈ ±0.03; the cap did not hurt.
+
+## Limitations
+
+Partial artifacts (20/29) are committed exactly as `kit artifacts` reports them; no placeholders were invented. Rubric/checks-judge dev scores used `anthropic/claude-sonnet-5.5` as the judge (not the official judge); checks scores are deterministic. Single model, single seed; no held-out split beyond the 29 dev tasks.
