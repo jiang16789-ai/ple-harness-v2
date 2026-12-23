@@ -23,11 +23,15 @@ import asyncio
 import json
 import os
 import re
+import time
 
 import openai
 import taskbridge
 
 MODEL = os.environ["MODEL_NAME"]
+# Local dev runs can cap the per-task budget below the evaluator's 6 h limit.
+# 0 = no extra cap (use the evaluator's time limit as-is).
+AGENT_BUDGET_SEC = float(os.environ.get("AGENT_BUDGET_SEC", "0") or 0)
 # The model's highest reasoning level: max for Claude, GLM, GPT-6 and
 # DeepSeek-V4, high for the others (Gemini refuses max). REASONING_EFFORT
 # overrides it.
@@ -292,10 +296,20 @@ async def solve(session):
       {"role": "system", "content": SYSTEM.format(workdir=session.workdir)},
       {"role": "user", "content": session.instruction},
   ]
+  # Budget-aware deadline: min(evaluator time limit, AGENT_BUDGET_SEC if set).
+  start = time.monotonic()
+
+  def remaining():
+    left = session.time_left()
+    if AGENT_BUDGET_SEC:
+      budget_left = AGENT_BUDGET_SEC - (time.monotonic() - start)
+      left = budget_left if left is None else min(left, budget_left)
+    return left
+
   # head: the start of an answer cut off at the output limit
   nudges, head, waits = 0, "", iter(RETRY_WAITS)
   while True:
-    left = session.time_left()  # None when the task has no time limit
+    left = remaining()  # None when the task has no time limit
     wrap_up = left is not None and left < WRAP_UP_SEC
     if wrap_up and messages[-1:] != [WRAP_UP]:  # asked once, also on a retry
       messages.append(dict(WRAP_UP))
@@ -366,7 +380,7 @@ async def solve(session):
     if left is not None:
       messages[-1][
           "content"
-      ] += f"\n[{int(session.time_left() // 60)} minutes left]"
+      ] += f"\n[{int(remaining() // 60)} minutes left]"
 
 
 if __name__ == "__main__":
