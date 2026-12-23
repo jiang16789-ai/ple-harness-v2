@@ -1,0 +1,11 @@
+All five deliverables are in `/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip`.
+
+## What was done
+
+**Governing documents resolved:** EOR-NDDC-A2-S01 **Rev 2** (not Rev 0), TS-2026-02 (Kzt = 1.19), NDDC-AHJ-014 (V = 115 mph, RC III), the **2026 federated model** over the 2024 precast schedule (screen wall N108–N111 at +36.00 ft; field-cut opening **S14-O1** on panel S14), A-101/A-301/S-201 Rev C, and no Hall B (Building A1) data.
+
+**Analysis (DIAPH-MT per §9, implemented and checked against VE-1):** 4-node bilinear membrane mesh on the as-built outline (240×180 with the 60×40 generator-yard notch and the 40×30 mechanical well), EAx = 2,900 and EAy = 13,920 kip/ft, Ghat = 12G′, bar chords/collectors on all 12 S-201 lines, 73 pier springs from the panel legs (<2 ft leg of S14 neglected), consistent hatch nodal loads, plus the 0.75/+M_T torsional cases. VE-1 reproduced: 240/273 elements/nodes, 20.00 kip resultant, 10.02/9.98 reactions, 182.2 plf, 2.85 kips, 0.1650 in (vs 185.2 plf, 2.57 kips, 0.1669 in). Convergence: W-line W01 reaction 53.139 / 53.369 / 53.483 kips at L1/L2/L3 → **0.21 %** (limit 5 %). Everything reported at **L2, ASD (0.6W), magnitudes**.
+
+**Design results:** q_h = 28.74 psf; deck Z22 takes the ×1.15 G′ adjustment; 3 deck types (D22-36/7-4, D20-36/7-4, D20-36/9-4), worst zone capacity ratio 0.67; all chords/collectors PL3x3/8 (max 14.60 kips vs 20.3 allowable); 134 E1 embeds; 4 T1 tie-downs (E201–E204); **max diaphragm deflection 0.528 in ≤ 0.55 in**; pier drift 0.06 in ≤ h/400; **installed cost $209,716 ≤ $310,000**.
+
+**Files:** `lateral_schedule.xlsx` (9 sheets, 12/12/73/72/216/144/24/3/26 rows, no blanks), `diaphragm_plan.dxf` (all 7 required layers, TRANSVERSE + LONGITUDINAL views, unit-shear arrows, reactions, zones, grid, “ASD” on its face), `constraint_register.xlsx` (121 rows, every clause verified to exist in the document it cites, no superseded documents), `calculations.pdf` (9 portrait sheets covering wind pressures, parapet transfer, reactions, shears, chord forces, shear wall loads, checks, cost and the design basis), and `design_basis.md` (both required tables plus 12 documented document conflicts and their resolutions).

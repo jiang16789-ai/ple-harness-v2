@@ -1,0 +1,13 @@
+The submission is complete and validated at `/filesystem/dc_structural__eor_revision__blind/output/submission.zip` (7 files, top level, 0.03 MB, no verbatim runs ≥16 words from any shipped standard).
+
+## What the plan decides
+
+**Issue states.** BP-2 was advertised 6 July 2026 (bid opening 28 Sept 2026), so its corrections can only be an **AMENDMENT**, change number **0003** (two changes already issued; four-cipher form per FC 1-300-09N 18-3). BP-3 is not yet advertised — the C.O. memorandum of 26 Aug 2026 fixes advertisement at **9 Nov 2026** (it controls over the 12 Oct schedule export) — so the cheaper and lawful course is **PRE_ADVERTISEMENT_REISSUE** with no change number and no continuation sheet. Window applied: **30 days** for BP-3 (ER 415-1-11 6.e.(2)/6.g, pre-advertisement), **15 days** for BP-2 (6.e.(4), backcheck inside a running advertisement period). Production finishes 12 Sept (BP-3) and 15 Sept (BP-2); neither moves a controlling date, so **delay cost is zero**.
+
+**Voids (6).** Author not on the reviewer roster (EOR-2-017, EOR-3-022); markup with no timestamp (EOR-2-019, EOR-3-020); comment with no markup object on any sheet (EOR-2-021, EOR-3-012).
+
+**Dispositions.** Directive (criteria-based) comments incorporated; preferential comments resolved on cost — the cheap ones incorporated (markup area only), the two that would drag an otherwise out-of-scope sheet into the issue non-concurred (EOR-2-011, EOR-3-030); EOR-2-033 and EOR-3-036 carried as closed-elevated. Reference sweep read from the callout bubbles block-by-block and iterated transitively across disciplines → 13 re-issued + 2 added sheets for BP-2, 14 + 2 for BP-3.
+
+**Cost ledger.** BP-2 **$56,157.15** (3 bundles, 13 sheets + 166.43 in² markup, 2 added, 13 revision marks, overflow Option 2 = $1,760 vs Option 1 = $3,120, 2 non-concurrences). BP-3 **$47,808.27** (2 bundles, 14 sheets + 173.40 in², 2 added, no revision marks/overflow, 2 non-concurrences).
+
+**Other deliverables.** Regenerated sheet index in CAD-Standard discipline/type order (56 rows); revision log with mark 3 / SEP 2026 / row position (9 on the six full BP-2 blocks) and explicit "no revision entry" rows for BP-3; bundling honouring the 50 MB cap with disciplines unbroken; Continuation Sheet in the Figure 18-1 format with document 00 01 15 LIST OF DRAWINGS plus BP-3's short statement; 72-row constraint register; design basis with the JSON program block, the layer-conflict resolution (**G-ANNO-REVC / G-ANNO-REVS**, precedence fixed by FC 1-300-09N 12-3.3.4, the Z-ANNO layers being confined to record drawings), the BP-3 window narrative and the BP-2 overflow narrative, plus the title-block defects (BP-2 E-501 seal, S-301 checker= drafter; BP-3 A-501 checker = designer, M-101 seal).
