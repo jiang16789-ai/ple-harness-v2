@@ -1,15 +1,15 @@
-# Budget-capped minimal harness on PLE: 26/29 dev tasks graded, mean 0.325
+# Budget-capped minimal harness on PLE: 29/29 dev tasks graded, mean 0.345
 
 **Repository:** https://github.com/jiang16789-ai/ple-harness-v2
 **Commit:** `990bb87e126f872a62ed1f6bdd64b38011c7f621`
 
 ## Headline findings
 
-1. We submitted the **official minimal harness** (`serve.py`: one system prompt, three tools — bash, read_file, write_file — plus 4-minute wrap-up, retry with backoff, context trimming) with **one behavioural change**: an `AGENT_BUDGET_SEC=3600` dev cap that makes the wrap-up deadline explicit and cancels in-flight model calls. **26 of 29 dev tasks were graded: mean 0.325 over 29, mean 0.363 over the 26 measured** (range 0.0–1.0; one perfect task, `data-center-site-model` 1.0).
+1. We submitted the **official minimal harness** (`serve.py`: one system prompt, three tools — bash, read_file, write_file — plus 4-minute wrap-up, retry with backoff, context trimming) with **one behavioural change**: an `AGENT_BUDGET_SEC=3600` dev cap that makes the wrap-up deadline explicit and cancels in-flight model calls. **29 of 29 dev tasks were graded: mean 0.345** (range 0.0–1.0; one perfect task, `data-center-site-model` 1.0).
 2. The dominant scoring failure in checks tasks is **not wrong numbers — it is a hard feasibility gate**. Where grade notes are visible, objective quality was `O_raw` 0.70–0.82 yet the 0.6-weighted objective paid **0.000** because `feasible_all=False`; claim precision was 0.93–0.98.
 3. **Compliance-register forfeits** cost entire sub-scores: `mv-conveyance-study` forfeited the register on 5/5 circuits, `division-26-specifications` on 2 sections; `heat-rejection-life-cycle-cost` returned `package_ok=False`.
-4. **Compute is not the binding constraint**: the 26 measured runs finished in 223–1441 s (max 24 min; none approached the 1 h cap), mean 9.5 M input tokens (~99% cached) and 107 k output tokens per task.
-5. **3/29 dev tasks are blocked by local Docker infrastructure**, not by the harness: three world-app images build but fail the startup healthcheck on this machine (section 5).
+4. **Compute is not the binding constraint**: the 29 runs finished in 210–1441 s (max 24 min; none approached the 1 h cap), mean 9.1 M input tokens (~99% cached) and 35–188 k output tokens per task.
+5. **The last three tasks were unblocked, not written off**: `pre-application-capacity-response` 0.333, `permission-to-operate-memo` 0.068, `backfeed-energization-reply` 0.164 only became runnable after we repaired two defects in the locally rebuilt world image (section 5).
 
 ![architecture](docs/figures/fig1_architecture.png)
 
@@ -52,16 +52,16 @@ Every measured artifact was produced with `openai-compatible/deepseek-flash`; ru
 
 ![score vs cost](docs/figures/fig2_score_vs_cost.png)
 
-Across the 26 measured tasks the score spans 0–1.0 at 223–1441 s wall-clock and 1.7–23.7 M input tokens (input is ~99% prompt-cache hits; 45–188 k output tokens per task). There is **no score–cost correlation** at this range: the best task (1.0) used 413 s, the highest-token task (23.7 M) scored 0.321. Because no task came near the 3600 s cap, the plateau is **not** caused by the budget: with the gate failure fixed, the same budget should carry further. We cannot estimate the remaining headroom from one budget point and do not extrapolate to the 6 h Stage 2 setting.
+Across the 29 measured tasks the score spans 0–1.0 at 210–1441 s wall-clock and 1.7–23.7 M input tokens (input is ~99% prompt-cache hits; 35–188 k output tokens per task). There is **no score–cost correlation** at this range: the best task (1.0) used 413 s, the highest-token task (23.7 M) scored 0.321. Because no task came near the 3600 s cap, the plateau is **not** caused by the budget: with the gate failure fixed, the same budget should carry further. We cannot estimate the remaining headroom from one budget point and do not extrapolate to the 6 h Stage 2 setting.
 
 ## 5. Failure breakdown (29 dev tasks)
 
 ![failure breakdown](docs/figures/fig3_failure_breakdown.png)
 
-- **26 graded** (mean 0.363).
-- **3 blocked**: their task images build but the startup healthcheck (port 8000 `/mcp/`) never becomes ready (`pre-application-capacity-response`, `permission-to-operate-memo`, `backfeed-energization-reply`). They are omitted from `artifacts/` exactly as `kit artifacts` reports them.
+- **29 graded** (mean 0.345; 2 tasks ≥ 0.9, 5 in 0.4–0.9, 16 in 0.2–0.4, 6 below 0.2).
+- **The last three tasks were unblocked by repairing the local world image, not by the harness.** `pre-application-capacity-response` 0.333, `permission-to-operate-memo` 0.068, `backfeed-energization-reply` 0.164. Their shared world image had been rebuilt locally (section 1) and carried two defects: (i) the runtime Dockerfile line that installs `postgresql-13` sits in a command whose `mysqld ... &` backgrounds it, so the layer was snapshotted before the package landed — the container had only PG 17 and OpenProject's `scripts/start.sh` exits on the missing `/usr/lib/postgresql/13/bin`; (ii) the `openproject` user is created at runtime, after the ACL-hardening loop that adds every existing user to the `model_denied` group, so it could not traverse `/app/tools` (`FATAL: ... postgresql.conf is not readable`). Installing `postgresql-13`, adding `openproject` to `model_denied`, and restoring the ENTRYPOINT/CMD that `docker commit` had inherited from the helper container made `Startup complete!` appear and `/mcp` answer 200 — the tasks then ran normally. This is a build-environment bug (same Dockerfile, different build host), not a task-design bug: we changed nothing in the task definitions or tests.
 - **One ablation we did get**: the 6 h-no-cap pilot of `wind-diaphragm-shear` scored 0.2619 in 18.5 min vs 0.1968 for the capped run — same task, run-to-run noise ≈ ±0.03; the cap did not hurt.
 
 ## Limitations
 
-Partial artifacts (26/29) are committed exactly as `kit artifacts` reports them; no placeholders were invented. Rubric/checks-judge dev scores used `anthropic/claude-sonnet-5.5` as the judge (not the official judge); checks scores are deterministic. Single model, single seed; no held-out split beyond the 29 dev tasks.
+All 29 artifacts are committed exactly as `kit artifacts` reports them; no placeholders were invented. Rubric/checks-judge dev scores used `anthropic/claude-sonnet-5.5` as the judge (not the official judge); checks scores are deterministic. Single model, single seed; no held-out split beyond the 29 dev tasks.

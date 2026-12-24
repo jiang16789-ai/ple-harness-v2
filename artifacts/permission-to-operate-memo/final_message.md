@@ -1,0 +1,15 @@
+Both deliverables are in place and verified.
+
+## Deliverable 1 — `/filesystem/Corwyn_PTO_Memo.docx`
+
+A 5-page internal determination memorandum from the DER Program Office to **Lena Kovalchuk, Shift Supervisor, System Operations Center**, dated **07/14/2025** (ref DER-PO-2023-0629-PTO Rev 1), addressed to her question and carrying a signature block for the Office's **reviewing engineer (P.E.)** (signature, name, P.E. number, date). Contents:
+
+- **§1 Question and answer — the answer is YES:** PTO may issue on 08/04/2025; nothing on the record as it stands at 07/14/2025 stands in the way. One step remains and it is the SOC's: the on-the-day §5 telemetry confirmation; nothing is outstanding from Corwyn Realty Partners.
+- **§2 The conditions before PTO and where each is met** — table keyed to ISA §6.2, tariff §12.6, ENG-PRC-014 §4.3: executed ISA (09/12/2024); Company's facilities commissioned and accepted (RTU end-to-end test and POI recloser site acceptance items 1–7, both accepted 07/08/2025; meter RM-0629 set/tested 07/08/2025); telemetry live (SOC confirmed 07/08/2025; site absent from the SOC PTO-Hold Log); witness test complete (WT-0629-01, 07/08/2025, all points passed, M. Halbrook P.E.); AHJ final approval (WEP-25-0317, 07/02/2025); commissioning record on file (CX-CW-01 Rev 2).
+- **§3 Points checked that do not stand in the way** — CEL-2025-Q2 Inverters row 18 lists the VX-140C (verified in the workbook); the "witness test required" determination is moot because the test was held and passed (and CEL-2025-Q3's 07/31/2025 republication can't disturb a non-waiver site); the DIS-01 Table 5-1 / DPS-07 §4.2 conflict doesn't reach this site; no aggregation; material terms unchanged (no DIS-01 §7 / §12.6 problem); no hold, no outstanding equipment, no money owing; customer-side UPS ride-through 5.5 h vs the 4 h minimum (derated ≈4.4 h, computed from the Corvane OL-1500R data sheet).
+- **§4 What has to be settled, by whom, when, and whether it can be done before 08/04/2025** — SOC Shift Supervisor on shift confirms live telemetry at the moment of issuance on 08/04/2025 (yes, it can be done; if not, §5 bars issuance and the site is held); SOC issues the written PTO and answers Corwyn; first parallel operation under SCADA supervision is post-issuance; insurance certificate owed only on Company request.
+- **§5** the four matters under separate review, expressly not determined; **§6** recommendation; **Appendix** of the record relied on.
+
+## Deliverable 2 — OpenProject work package #47
+
+In the **DER Program Backlog Review** project (id 3): *"Issue PTO for Corwyn Office Complex PV (PXA-2023-0629) on 08/04/2025 — no bar on the record"* — Task, High priority, assignee **Lena Kovalchuk**, start 07/14/2025, due 08/04/2025, status In progress. The description records the determination, the record basis, everything checked that is not a bar, and the pre-PTO items with owners (SOC §5 confirmation on 08/04/2025; issuance and written reply; post-issuance first-parallel observation), plus the express statement that nothing is outstanding from Corwyn Realty Partners and the list of matters not determined here.

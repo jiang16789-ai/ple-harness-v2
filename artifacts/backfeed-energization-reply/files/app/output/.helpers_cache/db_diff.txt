@@ -1,0 +1,80 @@
+<database_changes>
+=== DATABASE CHANGES SUMMARY ===
+Total rows added: 9
+Total rows deleted: 0
+Total rows modified: 2
+
+2 JSON file(s) excluded from this diff (not application state):
+  .apps_data/.coordinator/checkpoint_observations/physical_time.json: not application state
+  .apps_data/.coordinator/config/config.json: not application state
+
+Tables with changes (9):
+  .apps_data/openproject/openproject_dump.sql:journals: +1 added, -0 deleted, ~0 modified
+  .apps_data/openproject/openproject_dump.sql:notifications: +2 added, -0 deleted, ~0 modified
+  .apps_data/openproject/openproject_dump.sql:sessions: +1 added, -0 deleted, ~0 modified
+  .apps_data/openproject/openproject_dump.sql:settings: +1 added, -0 deleted, ~1 modified
+  .apps_data/openproject/openproject_dump.sql:users: +0 added, -0 deleted, ~1 modified
+  .apps_data/openproject/openproject_dump.sql:watchers: +1 added, -0 deleted, ~0 modified
+  .apps_data/openproject/openproject_dump.sql:work_package_hierarchies: +1 added, -0 deleted, ~0 modified
+  .apps_data/openproject/openproject_dump.sql:work_package_journals: +1 added, -0 deleted, ~0 modified
+  .apps_data/openproject/openproject_dump.sql:work_packages: +1 added, -0 deleted, ~0 modified
+
+(237 tables unchanged)
+
+=== Database: .apps_data/nextcloud_browser/nextcloud.db ===
+
+=== Database: .apps_data/mysql/database_dump.sql ===
+(unchanged)
+
+=== Database: .apps_data/nextcloud_browser/database_dump.sql ===
+
+=== Database: .apps_data/openproject/openproject_dump.sql ===
+
+--- Table: journals ---
+Rows Added (1):
+  {"id": 59, "journable_type": "WorkPackage", "journable_id": 47, "user_id": 4, "notes": "", "created_at": "2026-12-24 10:55:17.136631+00", "version": 1, "updated_at": "2026-12-24 10:55:18.394282+00", "data_type": "Journal::WorkPackageJournal", "data_id": 108, "cause": "{}", "validity_period": "[\"2026-12-24 10:55:17.136631+00\",)", "restricted": "false"}
+
+--- Table: notifications ---
+Rows Added (2):
+  {"id": 20, "subject": null, "read_ian": "false", "reason": 1, "recipient_id": 31, "actor_id": 4, "resource_type": "WorkPackage", "resource_id": 47, "journal_id": 59, "created_at": "2026-12-24 10:55:20.12714+00", "updated_at": "2026-12-24 10:55:20.12714+00", "mail_reminder_sent": "false", "mail_alert_sent": null}
+  {"id": 21, "subject": null, "read_ian": "false", "reason": 1, "recipient_id": 31, "actor_id": 4, "resource_type": "WorkPackage", "resource_id": 47, "journal_id": 59, "created_at": "2026-12-24 10:55:20.153694+00", "updated_at": "2026-12-24 10:55:20.153694+00", "mail_reminder_sent": "false", "mail_alert_sent": null}
+
+--- Table: sessions ---
+Rows Added (1):
+  {"id": 14, "session_id": "2::a41774d209bdede31be3ff410dba813311e64fdb9855aff9b52de2ed17b25f48", "data": "BAh7C0kiDXBsYXRmb3JtBjoGRUZJIgxVbmtub3duBjsAVEkiDGJyb3dzZXIG\nOwBGSSIUVW5rbm93biBCcm93c2VyBjsAVEkiFGJyb3dzZXJfdmVyc2lvbgY7\nAEZJIgYwBjsAVEkiDHVzZXJfaWQGOwBGaQlJIg91cGRhdGVkX2F0BjsARkl1\nOglUaW1lDQqvH4A1TI3XCjoNbmFub19udW1pAigBOg1uYW5vX2RlbmkGOg1z\ndWJtaWNybyIHKWA6C29mZnNldGkAOgl6b25lSSIIVVRDBjsARkkiEF9jc3Jm\nX3Rva2VuBjsARkkiMFQ3aU00aXBycmozVm9nb045T1JtSEtiRUg5VW1JZUg4\nRGVraWJFcHhZbjAGOwBG\n", "updated_at": "2026-12-24 10:53:58.666976+00", "user_id": 4}
+
+--- Table: settings ---
+Rows Added (1):
+  {"id": 177, "name": "installation_uuid", "value": "44865e13-6ffa-4097-8c1c-3d51d3fd9a0a", "updated_at": "2026-12-24 10:53:57.593683+00"}
+Rows Modified (1):
+  Before: {"id": 176, "name": "host_name", "value": "127.0.0.1:5009", "updated_at": "2026-12-24 10:52:08.389022+00"}
+  After:  {"id": 176, "name": "host_name", "value": "localhost:5008", "updated_at": "2026-12-24 10:53:55.180286+00"}
+
+
+--- Table: users ---
+Rows Modified (1):
+  Before: {"id": 4, "login": "admin", "firstname": "OpenProject", "lastname": "Admin", "mail": "admin@example.net", "admin": "true", "status": 1, "last_login_on": null, "language": "en", "ldap_auth_source_id": null, "created_at": "2026-12-24 00:32:06.55899+00", "updated_at": "2026-12-24 00:32:06.55899+00", "type": "User", "identity_url": null, "first_login": "true", "force_password_change": "false", "failed_login_count": 0, "last_failed_login_on": null, "consented_at": null, "webauthn_id": null}
+  After:  {"id": 4, "login": "admin", "firstname": "OpenProject", "lastname": "Admin", "mail": "admin@example.net", "admin": "true", "status": 1, "last_login_on": "2026-12-24 10:53:56.690012+00", "language": "en", "ldap_auth_source_id": null, "created_at": "2026-12-24 00:32:06.55899+00", "updated_at": "2026-12-24 10:53:56.750494+00", "type": "User", "identity_url": null, "first_login": "false", "force_password_change": "false", "failed_login_count": 0, "last_failed_login_on": null, "consented_at": null, "webauthn_id": null}
+
+
+--- Table: watchers ---
+Rows Added (1):
+  {"id": 13, "watchable_type": "WorkPackage", "watchable_id": 47, "user_id": 4}
+
+--- Table: work_package_hierarchies ---
+(no stable row key: a changed row shows as one deleted row and one added row)
+Rows Added (1):
+  {"ancestor_id": 47, "descendant_id": 47, "generations": 0}
+
+--- Table: work_package_journals ---
+Rows Added (1):
+  {"id": 108, "type_id": 1, "project_id": 3, "subject": "Clear the Halbray Field Site 3 pre-PTO backfeed for 07/29/2025", "description": "Halbray Community Solar LP (Imogen Strathe) has asked the Company to confirm a pre-PTO backfeed of Halbray Field Solar Site 3 (PXA-2024-0002), 2.3 MW ac on feeder ALN-159, for 07/29/2025, under the pre-PTO backfeed term of executed ISA-Halbray-Field-Site-3. Work from the records as they stand at 07/14/2025. On that record the 07/29/2025 date cannot be confirmed: one item stands in the way. Reply letter issued 07/14/2025.\n\n**What Halbray has to settle before the backfeed**\n\n1. **Kelloway Township final electrical approval, permit EP-25-0418 \u2014 the one item outstanding.** Permit issued 05/12/2025; permit holder Tamsworth Electrical Constructors Inc. (Alleron EC-11847), property owner Halbray Community Solar LP. It states: \"No permitted work shall be energized before final approval\", and its scope covers the ac collection system, the 2,500 kVA pad-mounted step-up transformer and its 13.2 kV interconnection \u2014 the work the backfeed energizes. The record carries only a final inspection booked for 07/24/2025; no final approval is on file. To settle: Tamsworth stands the job for the inspection and clears any correction; Kelloway Township (Graham Telford, Electrical Inspector) passes the inspection and issues the written final approval; Halbray delivers the approval to der.program@alleniom.com. Only three business days (07/25, 07/28, 07/29) lie between the booked inspection and the requested date, so any correction or slippage puts 07/29/2025 out of reach and the date must be re-set on the record.\n2. **Positive isolation of the generating facility for the whole backfeed** (ISA pre-PTO backfeed term: the facility stays disabled and does not operate in parallel). Written confirmation from Tamsworth before the backfeed that the inverters are disabled and inverter ac disconnects AD-1 to AD-4 are open and padlocked, with the dc circuits open; verified at the pre-backfeed check under Distribution Operations' switching order.\n3. **Written confirmation of the date to Halbray** once item 1 is on file, and the request to Distribution Operations to schedule the feeder ALN-159 switching under its own switching order.\n\n**In place on the 07/14/2025 record \u2014 not to be re-worked here:** executed ISA 11/18/2024 and the written backfeed request of 07/09/2025; inverters 8 x NG-XT-225 and 4 x NG-XT-125 = 2,300 kW ac, both models in the body of CEL-2025-Q2; RTU end-to-end point-to-point test accepted by SCADA/EMS Engineering 07/02/2025 (TCS-02 \u00a73.6); POI recloser settings and protection coordination study issued 06/16/2025 and site acceptance items 1 to 7 accepted in writing by Distribution Protection Engineering 07/07/2025 (DPS-07 \u00a76.2); revenue meter RM-0002 set 07/08/2025; no queue hold and no balance in the construction work-order payment ledger.\n\n**Not backfeed clearances; they attach at PTO and belong to the PTO file:** the witness-test determination (ENG-PRC-014 \u00a74.1) and the SOC's confirmation of live telemetry (TCS-02 \u00a75). Also outside this item and under separate review by the groups that hold them: the recloser settings and protection coordination study (Distribution Protection Engineering), the backfeed switching (Distribution Operations), the queue position (Interconnection Studies), and the system impact study and its conditions (Interconnection Studies).", "due_date": "2025-07-29", "category_id": null, "status_id": 1, "assigned_to_id": 31, "priority_id": 9, "version_id": null, "author_id": 4, "done_ratio": null, "estimated_hours": null, "start_date": "2025-07-14", "parent_id": null, "responsible_id": null, "budget_id": null, "story_points": null, "remaining_hours": null, "derived_estimated_hours": null, "schedule_manually": "true", "duration": 12, "ignore_non_working_days": "false", "derived_remaining_hours": null, "derived_done_ratio": null}
+
+--- Table: work_packages ---
+Rows Added (1):
+  {"id": 47, "type_id": 1, "project_id": 3, "subject": "Clear the Halbray Field Site 3 pre-PTO backfeed for 07/29/2025", "description": "Halbray Community Solar LP (Imogen Strathe) has asked the Company to confirm a pre-PTO backfeed of Halbray Field Solar Site 3 (PXA-2024-0002), 2.3 MW ac on feeder ALN-159, for 07/29/2025, under the pre-PTO backfeed term of executed ISA-Halbray-Field-Site-3. Work from the records as they stand at 07/14/2025. On that record the 07/29/2025 date cannot be confirmed: one item stands in the way. Reply letter issued 07/14/2025.\n\n**What Halbray has to settle before the backfeed**\n\n1. **Kelloway Township final electrical approval, permit EP-25-0418 \u2014 the one item outstanding.** Permit issued 05/12/2025; permit holder Tamsworth Electrical Constructors Inc. (Alleron EC-11847), property owner Halbray Community Solar LP. It states: \"No permitted work shall be energized before final approval\", and its scope covers the ac collection system, the 2,500 kVA pad-mounted step-up transformer and its 13.2 kV interconnection \u2014 the work the backfeed energizes. The record carries only a final inspection booked for 07/24/2025; no final approval is on file. To settle: Tamsworth stands the job for the inspection and clears any correction; Kelloway Township (Graham Telford, Electrical Inspector) passes the inspection and issues the written final approval; Halbray delivers the approval to der.program@alleniom.com. Only three business days (07/25, 07/28, 07/29) lie between the booked inspection and the requested date, so any correction or slippage puts 07/29/2025 out of reach and the date must be re-set on the record.\n2. **Positive isolation of the generating facility for the whole backfeed** (ISA pre-PTO backfeed term: the facility stays disabled and does not operate in parallel). Written confirmation from Tamsworth before the backfeed that the inverters are disabled and inverter ac disconnects AD-1 to AD-4 are open and padlocked, with the dc circuits open; verified at the pre-backfeed check under Distribution Operations' switching order.\n3. **Written confirmation of the date to Halbray** once item 1 is on file, and the request to Distribution Operations to schedule the feeder ALN-159 switching under its own switching order.\n\n**In place on the 07/14/2025 record \u2014 not to be re-worked here:** executed ISA 11/18/2024 and the written backfeed request of 07/09/2025; inverters 8 x NG-XT-225 and 4 x NG-XT-125 = 2,300 kW ac, both models in the body of CEL-2025-Q2; RTU end-to-end point-to-point test accepted by SCADA/EMS Engineering 07/02/2025 (TCS-02 \u00a73.6); POI recloser settings and protection coordination study issued 06/16/2025 and site acceptance items 1 to 7 accepted in writing by Distribution Protection Engineering 07/07/2025 (DPS-07 \u00a76.2); revenue meter RM-0002 set 07/08/2025; no queue hold and no balance in the construction work-order payment ledger.\n\n**Not backfeed clearances; they attach at PTO and belong to the PTO file:** the witness-test determination (ENG-PRC-014 \u00a74.1) and the SOC's confirmation of live telemetry (TCS-02 \u00a75). Also outside this item and under separate review by the groups that hold them: the recloser settings and protection coordination study (Distribution Protection Engineering), the backfeed switching (Distribution Operations), the queue position (Interconnection Studies), and the system impact study and its conditions (Interconnection Studies).", "due_date": "2025-07-29", "category_id": null, "status_id": 1, "assigned_to_id": 31, "priority_id": 9, "version_id": null, "author_id": 4, "lock_version": 0, "done_ratio": null, "estimated_hours": null, "created_at": "2026-12-24 10:55:17.136631+00", "updated_at": "2026-12-24 10:55:18.394282+00", "start_date": "2025-07-14", "responsible_id": null, "budget_id": null, "position": 1, "story_points": null, "remaining_hours": null, "derived_estimated_hours": null, "schedule_manually": "true", "parent_id": null, "duration": 12, "ignore_non_working_days": "false", "derived_remaining_hours": null, "derived_done_ratio": null, "project_phase_id": null}
+
+=== Database: .apps_data/wiki_js/wiki_dump.sql ===
+
+=== Database: json ===
+</database_changes>
