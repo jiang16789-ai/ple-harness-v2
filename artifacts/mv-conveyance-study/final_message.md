@@ -1,25 +1,26 @@
-The study package is complete and on disk. Final summary:
+The submission is complete and on disk. Summary of deliverables:
 
 ## Deliverable
-`/filesystem/final_batch4__electrical_task12_conveyance_study__blind/output/submission.zip` (104.9 kB) containing, at the zip root:
-- **`conveyance_study.xlsx`** — all 11 template sheets, in template order with the template headers: Items (7), Segments (41), Structures (18), Pulls (19), Alternatives (34 = 6 items × 5 types + C05 × 4), Takeoff (1,209 priced lines), LaborRates (9), EquipmentRates (10), Markups (9), Register (41), Findings (10). `Alternatives.direct_cost_usd → cost_per_lf_usd` and `LaborRates.loaded_rate_usd` are live formulas (SUMIFS into Takeoff, references to Markups); Items totals are SUMIFS on the recommended Alternative rows.
-- **`conveyance_study_report.md`** (66 kB) — per item: recommendation, alternative table (permitted flag, deciding clause, length, labor MH/$ , equipment, material, subcontract, direct, total project cost, $/LF), segment/structure/pull design tables, take-off of the recommended design, roll-up, pulling tables; plus rate tables and the findings/register.
+`/filesystem/final_batch4__electrical_task12_conveyance_study__blind/output/submission.zip` — contains at the zip root:
+- `conveyance_study.xlsx` (all 12 template sheets, exact sheet names/headers, live formulas in Alternatives and LaborRates)
+- `conveyance_study_report.md` (per-item recommendation, design, and tables of labor hours, rates and cost/LF for every conveyance type, plus findings)
 
 ## Key results
-| Item | Recommendation | Cable | Sets | Route ft | Total project cost | $/LF |
-|---|---|---|---|---|---|---|
-| C01 | CEDB | 500 kcmil | 2 | 914 | $306,542 | $335.24 |
-| C02 | CEDB | 500 kcmil | 2 | 1,146 | $355,904 | $310.48 |
-| C03 | CEDB | 500 kcmil | 1 | 482 | $109,529 | $227.24 |
-| C04 | CEDB | 250 kcmil | 1 | 1,310 | $281,579 | $214.90 |
-| C05 | RMC | 250 kcmil | 2 | 400 | $217,455 | $543.64 |
-| C06 | OH (1/0 ACSR) | 250 kcmil | 1 | 1,970 | $104,775 | $53.19 |
-| C07 | CEDB | 250 kcmil | 1 | 672 | $196,437 | $292.32 |
 
-Total of the seven recommended designs: **$1,572,221**.
+**Recommendations (all criteria-driven):** C01–C04, C06, C07 = **CEDB** (PCSFA‑IEDS Rev 3 §4.2 makes concrete‑encased ductbanks the only permitted primary conveyance; UEDB/DBC excluded by §4.2, HDD excluded by §4.3/UFC 3‑550‑01 3‑11.4.1, OH excluded by §4.1 — every site route starts inside the ADP‑2024 congested area). C05 = **RMC** (UFGS 26 20 00 3.1.6.7 excludes EMT >600 V; A‑501's 14 in ceiling space in COR‑1D/COR‑2 excludes both tray types).
 
-Rules that decided admissibility: UEDB/DBC excluded (IEDS 4.2); HDD-as-a-run excluded (IEDS 4.3 / UFC 3-550-01 3-11.4.1); OH excluded inside the industrial/crane area (IEDS 4.1) but permitted for C06; EMT excluded by UFGS 26 20 00 3.1.6.7 (>600 V — RMC/IMC only); TRAY-LD excluded by UFC 3-520-01 Table 3-1 (MV inside must be in raceway or a fully enclosed tray) and both tray types by the 14 in/16 in ceiling space of COR-1D/MR-2 (IEDS 5.1, A-501).
+| Item | Type | Cable | Sets | I_design / ampacity | Route | Total project cost | $/LF |
+|---|---|---|---|---|---|---|---|
+| C01 | CEDB | 500 kcmil | 2 | 640 / 663 A | 920 ft | $286,758 | 311.69 |
+| C02 | CEDB | 500 kcmil | 2 | 560 / 663 A | 1230 ft | $375,040 | 304.91 |
+| C03 | CEDB | 350 kcmil | 1 | 400 / 410 A | 570 ft | $131,040 | 229.89 |
+| C04 | CEDB | 250 kcmil | 1 | 60 / 331 A | 1360 ft | $322,900 | 237.43 |
+| C05 | RMC | 500 kcmil | 1 | 200 / 245 A | 400 ft | $95,103 | 237.76 |
+| C06 | CEDB | 250 kcmil | 1 | 40 / 331 A | 2050 ft | $407,836 | 198.94 |
+| C07 | CEDB | 250 kcmil | 1 | 120 / 331 A | 680 ft | $216,197 | 317.94 |
 
-Estimating basis: WD CA20260022 **Mod 5** (29 CFR 1.6(c)(2)(ii)(A)), EP 1110-1-8 Region VII rates fuel-adjusted to the invoice prices, quote + waste + PPI (494.096/482.612) + 9.5 % tax, JOOH 9.5 %, HOOH 4.5 %, profit 7.9494 % (weighted guidelines), bond 1.2565 % effective, escalation 1.019388 (UFS Table 4-2 day-interpolated), contingency 5 %, SIOH 5.7 %, ACF = 1 (UFS 3-701-01 4-1.1).
+**Basis used:** wage determination CA20260022 Mod 5 (burden 20.39/15.77/19.00 %, loaded crew rates), EP 1110‑1‑8 Region VII equipment rates with fuel+FOG adjusted for the invoice prices (ratios 2.056 gasoline / 1.938 diesel) and rental quote rates, materials at quote × waste × PPI (494.096/482.612 = 1.0238 for indexed items) × 1.095 tax, subcontracts at HDD/jack‑and‑bore quotes. Markups: JOOH 9.5 %, HOOH 4.5 %, profit 7.9492 % (weighted guidelines), bond effective rate 1.2229 %, escalation factor 1.019388 (UFS 3‑701‑01 Table 4‑2, midpoint / study date, interpolated by day), contingency 5.0 %, SIOH 5.7 %, ACF **1.00** (UFS 3‑701‑01 4‑1.1 bars MILCON ACF on detailed take‑offs).
 
-Ten findings reported with corrections (F1 pickup 560 vs 640 A, W-12 depth 72 vs 56 in, OSHA soil Type B vs Type C at B-7/B-10, ACF applied to a bottom-up take-off, WD Mod 2 vs Mod 5 consolidation, 600 vs 1,000 lb/ft SWBP, tree T-208 omitted from C-101, survey date conflict, boring coordinate offsets, bore length vs depth clauses). All recommended routes were checked for continuity, tree-protection zones, no-open-cut roads (jack-and-bore added at every Mission Drive crossing), manhole clearances (50 ft from paving, 200 ft from the fueling point) and pull-length closure.
+**Design details:** ductbanks 1 row × 2 or 3 ducts (1 spare), 5 in EB‑20 in concrete, cover 30 in, 1 row/3 ducts for the 2‑set feeders; HDD crossings at Mission Drive and channel DC‑1 (130–140 ft, 2 HDPE conduits), jack‑and‑bore of 2 × RGS‑5 under rail spur RR‑SPUR‑2 (28.8 ft); 22 manholes (all ≥50 ft from paving and ≥200 ft from fuel point FP‑1, outside tree protection zones) plus one 36×36×12 pull box for C05; 29 cable pulls with tension, SWBP ≤600 lb/ft, jam ratio and fill ≤40 %; soil Type C and dewatering at B‑7/B‑10.
+
+**Findings (12):** E‑001 vs Rev D F1 pickup (560 vs 640 A), C‑101 vs SUE W‑12 depth, template ACF 1.16, wage determination Mod 2 vs Mod 5, GEO Table 2 misclassifying B‑7/B‑10, pull‑box limit conflict, PPI series, fuel price departure, A‑501 space, tree survey vs drawing, SWBP 1000 vs 600 lb/ft, utility depths. **Register (40 rows)** records every requirement/clause applied.

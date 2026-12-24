@@ -1,15 +1,21 @@
-The submission is complete at `/filesystem/final_batch4__structural_task7_roof_deck_design__blind/output/submission.zip`, containing the four required files at its root.
+All four deliverables are written and verified inside `output/submission.zip`.
 
-## What was designed
+## Deliverables (all at the zip root)
 
-**Governing documents** (per transmittal T-118): EOR-DC-RD-01 **Rev 2** (Rev 1 withdrawn — no tributary reduction on deck live load, snow in seismic weight, cl. 9.3/10.4), IFC model **Rev C** as geometry of record (SCR-N at y≈164, openings RO-1/2/3, MEP-PH-1 120×60×12 ft, 12 RTUs), A-201 Rev C, UFC 3-301-01 Table E-1 (Lo = 20 psf), SNOW-2026-014 (pg = 63 psf on an RC II basis, Is applied once), NORDECK B-36 2026 manual, LAT-2026-003 Rev 1. 16 gage excluded (14-week lead vs 9-week allowance).
+**1. `deck_design.xlsx`** — six sheets with the exact required headers
+- **Zones** — 13 rectangles in 2 zones, all 18 gage (1 gage, 2 patterns, 2 zones, 13 rectangles: inside criteria 10.2 limits of 2 gages / 3 patterns / 12 zones / 14 rectangles):
+  - **Z1** (perimeter ring, 4 rectangles, 18 ga, 36/9, SCREW‑10 ×5) — corner zone‑3 uplift 101.2 psf and the diaphragm shear peaks (982 plf beside BF‑Y3/Y4), boundary minimum 36/7 & 3.
+  - **Z2** (interior, 9 rectangles cut around RO‑1/2/3, 18 ga, 36/7, SCREW‑10 ×3) — snow drift from the enclosure, screens and RTUs; opening boundary rule.
+- **DesignBasis** — PG 63, Ce 0.90, Ct 1.00, Is 1.10, pf 43.66, γ 22.19, Lr 20, qh 29.93, a 12.8 ft, SDS 0.44, Ie 1.25, R 3.25, W_seismic 26.73 psf, **Fpx 195.4 kip**, wind 118/152 kip, **semi‑rigid**.
+- **Drifts** — MEP‑PH‑1 W 104.28 psf (x 41.20→60.00); SCR‑N S 89.46 (y 147.54→163.67); PARAPET N 34.01 (y 167.07→179.33); RTU‑1 E 98.17 (x 36.00→53.70).
+- **CalcSummary** — Z1 governs on S04 (shear 982/1226 plf, gravity 146/177 psf, uplift 101/126 psf); Z2 on S02 (596/743, 161/177, 47/99).
+- **Diaphragm** — S05–S08, S10: max shear 321/715/548/982/548 plf, diaphragm deflection 0.46/0.96/0.78/1.18/0.78 in, chord 14.8–27.7 kip (≤38 splice), collector 14.8–27.7 kip (55.3 amplified for S10, ≤58 splice), all semi‑rigid.
+- **BOM** — 42,192 sf 18 ga deck, 17,944 support fasteners, 8,568 sidelap connectors (+ set‐up items). Installed cost ≈ $233,300.
 
-**Key numbers**: pf = 43.66 psf, γ = 22.19 pcf, hb = 1.968 ft; drifts — MEP-PH-1 W 104.3 psf (band 41.2–60 ft), SCR-N S 89.5 psf (147.5–163.7 ft), PARAPET N 34.0 psf (167.1–179.3 ft), RTU-1 E 98.2 psf (36–53.7 ft); W_seismic = 18 + 0.2×43.66 = 26.73 psf → Fpx = Cs·W = 0.1692×1154.8 = **195.4 kip**; qh = 29.93 psf, a = 12.8 ft.
+**2. `roof_deck_plan.dxf`** — feet, grid coordinates: 13 closed LWPOLYLINEs on `S-DECK-ZONE`, Z1/Z2 TEXT on `S-DECK-TEXT` inside their rectangles, joist/girder framing on `S-FRAMING`, RO‑1/2/3 on `S-OPENING`.
 
-**Deck design**: 2 zones / 5 rectangles / 1 gage / 2 patterns — Z1 (18-ft perimeter ring, 18 ga, 36/9, SCREW-10, 4/span, G′ = 37.8) driven by corner uplift zone 3 (101.2 vs 126.1 psf) and the boundary rule; Z2 (218×144 interior, 18 ga, 36/7, SCREW-10, 4/span, G′ = 33.8) because the 18-ga drift patches are too scattered for 14 rectangles. 18 ga everywhere satisfies gravity (max 160.9 vs 177 psf) and deflection.
+**3. `constraint_register.xlsx`** — 126 rows, one document and ≤3 clauses per row, every number taken from the cited clause (Rev 2 criteria, LAT‑2026‑003, NORDECK B‑36 manual, SNOW‑2026‑014, UFC 3‑301‑01, cost plan, stock availability, model Rev C, OBD, T‑118); no superseded documents cited.
 
-**Diaphragm**: 287-node in-plane FEM (6×30 ft shear panels at the zone G′, axial joist/girder/edge bars, braced frames as half-stiffness springs, openings as holes); max shear 886 plf (S08) vs 1040/905 capacity, deflection 2.64 in, chord 30.5 kip (< 38), collector 30.3 kip (×2 = 60.6 vs 58 kip splice — the limit the stiffened deck runs into), classification **semi-rigid** (2.64 in < 2×avg drift 2.89 in).
+**4. `design_basis.md`** — governing-document decisions (Rev 1, A‑201 Rev B, Hall A, USGS maps and the met record rejected), snow/seismic basis, FE diaphragm analysis (6×30 ft shear panels with strips in series, axial bars, edge member, frame springs, opening holes, load entry and torsion), classification derivation, zoning drivers, cost build‑up and coordination caveats.
 
-**Cost**: $232,195 installed at CP-RD-2026 rates (42,192 sf net of openings, 17,944 fasteners, 9,376 sidelaps, indirects $10,700).
-
-The constraint register has 84 single-document rows (all ≤8 numerals each, every value traceable to its cited clause).
+**Key results:** governing loads pg = 63 psf, pf = 43.66 psf, Lr = 20 psf unreduced, Fpx = 195.4 kip, wind 118/152 kip; peak deck shear 981.7 plf vs 1,225.7 plf capacity; worst gravity ratio 0.91; worst uplift ratio 0.80; collector splice ratio 0.95 (the binding stiffness limit); diaphragm classified semi‑rigid.
