@@ -1,0 +1,13 @@
+Done. Here is the summary.
+
+## Deliverable
+**`/filesystem/Bramwick_Commons_Screen_Memo.docx`** — the supplemental review memorandum of record (IS-BRAM-2025-07-14, v2, dated 07/14/2025), 11 pages, 11 tables, issued under SRP-3 Rev 3 §6 and RA-2025-07-01 §3.9. It supersedes and flags **IS-BRAM-2025-06-25 (v1)**, the countersigned memo on file.
+
+## What the review produced
+
+**Screen D — 100%-of-minimum-load for solar: PASS (reverses v1's FAILED).**
+Recomputed per SRP-3 §4 from the ALN-214 AMI interval export: data window **07/01/2024–06/30/2025** (most recent complete 12 calendar months, full 12 months available), **15-minute cadence**, 35,040 intervals in the export with no gaps/dupes/nulls, **8,760 daytime intervals** (start time 10:00–16:00) evaluated, **no exclusions** (no outage/transfer/switching record exists for ALN-214). Daytime-window minimum = **2,400 kW** (2025-02-12 11:30) vs 1,800 kW requested → **PASS**; 0 of 8,760 daytime intervals fall below 1,800 kW. The lone lowest interval is a single-interval dropout (3,575 → 2,400 → 3,689 kW); disregarding it gives 2,418 kW — the screen passes either way, so it is flagged for the worksheet, not excluded. v1's 1.1 MW is the feeder's **absolute all-hours minimum** (1,100 kW at 2025-03-23 03:45) — the figure §4 expressly prohibits — and v1 also used a 60-minute cadence and a mis-stated window.
+
+**Screens A, B, C, E: INCONCLUSIVE on the record** — each with its basis: no feeder penetration threshold is set in DIS-01 Rev 4 and the on-hold register and existing-DER extract carry no feeder field (A); no ALN-214 planning study or impedance data on file (B); no device interrupting ratings or coordination settings, and no equipment schedule for fault-current (C); no Larkspur Ridge transformer reverse-power certification or ANSI 32 settings (E).
+
+**Disposition: ADVANCE TO STUDY AGREEMENT** — the same call v1 made, but on three independent grounds: SRP-3 §2 (inconclusive screens "shall be advanced to a study agreement rather than passed or failed"), DIS-01 Table 3-1 (1.8 MW = medium-scale → system impact study), and Category 3 protection/telemetry scoping that cannot close at screening. Record gaps (no PXA ID, project on neither 07/14/2025 queue export, application record not on file) are raised as actions, not as a hold, since EB-2025-03/ERP-9 forbid screening holds. The memo also records what was considered and not relied on — including PXA-2025-0231 (Wexley, ALN-171, 480 kW stated vs 750 kW nameplate), the standards-conflict hold list (inapplicable at Category 3), and the 4.9 MW hosting-capacity figure — plus the §6(e) signature block and supersession cross-reference.
