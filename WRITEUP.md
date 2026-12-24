@@ -44,7 +44,9 @@ Three failure modes explain most of the gap:
 
 ## 3. Cross-model generalizability
 
-We could not complete a second-model comparison: every measured artifact was produced with `openai-compatible/deepseek-flash` (a personal API model); rubric/checks-judge tasks were judged by `anthropic/claude-sonnet-5.5`. `submission.yaml` declares `google-cloud/gemini-3.8-flash` for Stage 2. We have **no cross-family evidence** and do not claim any; the qualitative pattern above (gate failure, register forfeit) is the hypothesis to test across models first.
+Every measured artifact was produced with `openai-compatible/deepseek-flash`; rubric/checks-judge tasks were judged by `anthropic/claude-sonnet-5.5`; `submission.yaml` declares `google-cloud/gemini-3.8-flash` for Stage 2.
+
+**One cross-family probe.** We re-ran three tasks through the same harness with a different model family — `qwen/qwen4-35b-a3b` (Alibaba, served through an OpenAI-compatible relay). The score fell on all three: `lv-cable-sizing` 0.718 → 0.257, `roof-deck-design` 0.364 → 0.236, `wind-diaphragm-shear` 0.210 → 0.176 (mean drop 0.19, 3/3 lower). The failure categories repeated (`feasible_all=False` on wind and roof; same register/coverage losses), so the qualitative failure analysis is cross-model; the level is strongly model-dependent. We make no claim about gemini-3.8-flash (Stage 2) from this single probe.
 
 ## 4. Efficiency & scaling
 
