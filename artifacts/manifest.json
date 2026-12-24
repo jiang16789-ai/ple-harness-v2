@@ -1,26 +1,26 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-23T23:21:00Z",
+  "created": "2026-12-24T00:41:44Z",
   "harness": {
     "name": "my-harness",
     "model_api": "openai-compatible/deepseek-flash",
-    "tree": "7960e121f573dee96712b85e35951bc2621590f9084b8b97ac475a22510ebf87",
+    "tree": "0900498e64dce767ea7c09836ce80b1dd103dea51680d34a850abf4092fd51ac",
     "files": {
       ".gitignore": "100644 fda3ba9bfb473fac576abce66431240652b74131",
       "LICENSE": "100644 d645695673349e3947e8e5ae42332d0ac3164cd7",
       "README.md": "100644 b8afb2d566d911fdf926631184d6c9863a020a0f",
-      "WRITEUP.md": "100644 c5d94a1b0769b55d14261bceb3a60500fdfeade3",
+      "WRITEUP.md": "100644 e16936086e2827b55e174950730c0393d23a6841",
       "docs/figures/cover.png": "100644 c842d3cb09d14078d30a647c5b76355e8dfc5ab9",
       "docs/figures/fig1_architecture.png": "100644 0a4e2a02c71b5d25c7b63955edef33d63bbfa332",
-      "docs/figures/fig2_score_vs_cost.png": "100644 d9120bd8cbec717dad0dbad4b490f1756eb3f9b5",
-      "docs/figures/fig3_failure_breakdown.png": "100644 6ba6ee298983b95e75262ec36c3b2381fe0722f0",
+      "docs/figures/fig2_score_vs_cost.png": "100644 6249b604812026473ff9b0a2dc35a93d54ce22b3",
+      "docs/figures/fig3_failure_breakdown.png": "100644 e626b2a688f0ea8077441f4390928683ccaea768",
       "requirements.txt": "100644 13ba6dbe5a230d71da63dd42ee49e86f580056dc",
       "serve.py": "100644 f5641daae982606bce6b866b8d26fef4794ad901",
       "submission.yaml": "100644 0e0d54dfe74f67b054b4da9db97385ff7ae2c4c0",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "39e7f5939e42bdfe542fc3d8d59b3df957ca2a22",
+    "commit": "990bb87e126f872a62ed1f6bdd64b38011c7f621",
     "dirty": true
   },
   "tasks": {
@@ -289,16 +289,73 @@
       "skipped": []
     },
     "footing-settlement-verification": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "my-harness-20261224-071318",
       "trial": "footing-settlement-verification__WZcnP9z",
       "ended": "ok",
       "reward": 0.387097,
       "tree": "7960e121f573dee96712b85e35951bc2621590f9084b8b97ac475a22510ebf87",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/Thelbridge_Verification_Memo_Item051_BlockC.docx": "b66725cd1eed57bdd537071fcf53c2b47a2455c7"
       },
       "final_message": "f46d2d60f9771cb478df08c1aa068b76c8cc262d",
+      "deleted": [],
+      "skipped": []
+    },
+    "emergency-spillway-check": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "my-harness-20261224-080119",
+      "trial": "emergency-spillway-check__go76Trg",
+      "ended": "ok",
+      "reward": 0.27027,
+      "tree": "0900498e64dce767ea7c09836ce80b1dd103dea51680d34a850abf4092fd51ac",
+      "files": {
+        "filesystem/Memo_to_Callaway_Spillway_2026-10-31.docx": "5b381146cd65fd4fbd47860339e35c80dcbfc693"
+      },
+      "final_message": "e9fa30cebcb148b61be73e9a1a7163f8492ef309",
+      "deleted": [],
+      "skipped": []
+    },
+    "fire-solve-convergence": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "my-harness-20261224-080119",
+      "trial": "fire-solve-convergence__onqcrFF",
+      "ended": "ok",
+      "reward": 0.44186,
+      "tree": "0900498e64dce767ea7c09836ce80b1dd103dea51680d34a850abf4092fd51ac",
+      "files": {
+        "filesystem/CFDME-2025-041_transient_solve_disposition_revA.docx": "2ec9761a7e8aea9dc7790f048612256988f058ff"
+      },
+      "final_message": "a6218bb14175b0cbaac8bb58972e866ce1e81e78",
+      "deleted": [],
+      "skipped": []
+    },
+    "les-mesh-resolution": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "my-harness-20261224-080119",
+      "trial": "les-mesh-resolution__rzA8kcL",
+      "ended": "ok",
+      "reward": 0.317073,
+      "tree": "0900498e64dce767ea7c09836ce80b1dd103dea51680d34a850abf4092fd51ac",
+      "files": {
+        "filesystem/CFDME-2025-041_resolution_note_revA.docx": "66dc7d9fc7da574f721321a0991b2a7e956f8fb7"
+      },
+      "final_message": "b56d5eee82568c9c0a5427a9cf631e79d415cc3f",
+      "deleted": [],
+      "skipped": []
+    },
+    "engineers-estimate-check": {
+      "run": "my-harness-20261224-083347",
+      "trial": "engineers-estimate-check__GfS9SF3",
+      "ended": "ok",
+      "reward": 0.130435,
+      "tree": "0900498e64dce767ea7c09836ce80b1dd103dea51680d34a850abf4092fd51ac",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/tools/.apps_data/.coordinator/config/config.json": "f7b7354d29a0cf2c3ed1d97a7e92fc3782b2c6eb",
+        "filesystem/Correspondence/Client/Memo_to_Callaway_2026-10-31.docx": "b631918e1708a9584b75608ebea304f1997f3129"
+      },
+      "final_message": "0a93994f9fcd9f61ad339a52561a10d7a1ffb714",
       "deleted": [],
       "skipped": []
     }

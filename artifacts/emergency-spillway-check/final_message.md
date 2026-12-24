@@ -1,0 +1,17 @@
+The memo is complete and verified. Here's what I produced and what it concludes.
+
+## Deliverable
+
+**`/filesystem/Memo_to_Callaway_Spillway_2026-10-31.docx`** — 15-page memorandum (11 pages of body plus Attachment A with the calculations), dated **October 31, 2026**, addressed to **Garrett Nokes, VP Land Development, Callaway Land Partners**, from **Max Braddock, Project Manager**, with a signature block and an Engineer-of-Record concurrence line for **Jonathan R. Kessler, PE (NV PE No. 14203)**.
+
+## The four dispositions
+
+**1. Can G-4 be answered with what is on Sheet C-9 today? — No.** There is no spillway sizing calculation anywhere in the record (the Hydrology Worksheet, HGL workbook and master study all stop at the basin inflow), no dimensioned spillway section, and no apron section. Sheet C-9 states the head above the 100-year water surface as 0.71 ft in the weir detail and 0.60 ft in the Basin Notes; the elevations give 0.59 ft. Running the check the sheet omits: at the 0.70 ft head available between the crest (2,858.50 ft) and the top of berm (2,859.20 ft), the 20 ft crest passes 35.14 cfs against the 88.4 cfs Phase 3 100-year peak inflow. Even crediting the master study's 41.5 cfs outlet-works discharge, system capacity is 76.64 cfs — 11.76 cfs short, and the berm overtops. The basin storage itself verifies exactly (6.4015 ac-ft vs 6.4 allocated), and the 1.29 ft freeboard meets the County's 1.0 ft criterion — but it is not dimensioned.
+
+**2. Do the revisions trigger an amendment? — Yes.** Two independent grounds: (a) the 09/25/2026 preliminary detention calculation departs from the accepted study on 65 % vs 42 % impervious, 2.42 in vs 2.38 in, an added 26.5 ac offsite tributary, 8.1 ac-ft vs 6.4 ac-ft required, and a 6.0 cfs phase-specific release — every one a listed amendment trigger in the CCRFCD acceptance letter; (b) the overflow requires a second point of discharge, outside the single shared outfall allowance, which is already fully taken (site routed peak outflow 78.0 cfs equals the 78 cfs cap).
+
+**3. What the revised C-9 must say** — itemised in Section 5: 88.4 cfs design discharge with the principal outlet inoperative, crest held at 2,858.50 ft, crest lengthened to **52.0 ft**, a dimensioned section, a stilling apron with stated invert/tailwater/cutoff (jet reaches the apron toe at 19.94 fps against the 15 fps limit the record applies), plus the Basin Notes corrections (0.59 ft, volume provided alongside the allocation, freeboard reserve relabelled, ownership/CC&Rs wording).
+
+**4. Where the overflow ends up** — as drawn, nowhere: it stops at the toe of the east berm at 2,853.00 ft, 4.91 ft below the basin's own 100-year water surface. Parcel "E" is the basin parcel itself (2.04 ac, only ~0.31 ac clear outside the berm toe), no swale exists, and no drainage easement is granted for an overflow path. The weir must move to the south berm and discharge to a defined outlet at the Windmill Lane frontage, coordinated with comment G-6.
+
+Also flagged: the QA/QC checklist cannot be relied on for C-9 (Tab 3 items 24, 25, 27, 28 and 29 certify details and sections that are not on the sheet, or are not what they are described as), the outlet works as detailed is a single orifice where the accepted study credits "orifice + weir", and the 2,857.91 ft tailwater value in the accepted study is the same elevation as the basin's own 100-year water surface.

@@ -1,0 +1,19 @@
+Deliverable saved and verified.
+
+## Deliverable
+
+**`/filesystem/CFDME-2025-041_transient_solve_disposition_revA.docx`** — 13-page Word technical note on The CFD ME letterhead, doc ID **CFDME-2025-041-TN-001 rev A**, dated **10/10/2025**, signed by Marguerite Falk, PE (Reviewing Engineer, AZ PE #42798), with a stamp block for Gordon Selby, PE (AZ PE #48213) and the stamp-boundary language *"CFD thermal analysis only. Fire-resistance rating certified separately by others."* 16 tables, SI throughout with units on every value, 16-row appendix of values/sources, and the projection assumption stated in its own box (§6.8).
+
+## Key results in the note
+
+**Disposition:** attempt 3 rejected; **no fourth steady attempt authorized**; attempt 4 authorized as a transient fireFoam LES of case 3.1-B.
+
+**The plateau is the puffing mode, not a numerical artefact.** This plume should show f = 1.5·D^(−1/2) = **0.87 Hz / 1.15 s** (D = 3.00 m, 30.1 MW). Attempt 3's residual plateau (Ux 3.2–7.8 × 10⁻⁴, p 2.0–2.9 × 10⁻⁵, iterations 400–800) oscillated at 1150 outer iterations ≡ 1.15 s → **0.87 Hz** — **+0.41 % on frequency / −0.41 % on period** against the unrounded correlation (−0.05 % against rounded 0.87 Hz). **No steady solution exists** (rev 4 §4); the three Mulshi remedies are declined, and the steady RANS substitution is independently forbidden (§3.6, §5). Fr = 0.92 / 1.47 / 2.21 → mixed convection.
+
+**Delivered setup:** 15-row conformance table. Non-conformities, with what each must become: steady SIMPLE + RAS k-epsilon (*→ transient LES, WALE or dynamic Smagorinsky*); single-region solve on a 5-cellZone mesh (*→ multi-region CHT, ties solved*); tie-embedment refinement factor 2 vs 4; time control; case-dictionary mismatch with the run; and the root cause — `OAS_case_setup_from_DWA.txt` inherits the Dry Wash high-altitude compressible non-reacting case (rev 4 §7).
+
+**Authorized time control:** writeControl adjustableRunTime, **writeInterval 0.0460 s** (25.00 samples/period at 1.15 s; 0.0461 s fails), **endTime 31.09 s** (8.00 s startup + 23.09 s = 20 periods), maxCo 0.9, adjustTimeStep yes, **maxDeltaT 0.01 s** — the one case-specific ceiling, governed by the firm reference dictionary. Eight entries differ from Mulshi's block, tabulated with both values.
+
+**Mesh/verification:** ran on the production mesh (11 214 862 cells, revC, 5 cellZones — matched to the log). Verification covers D*/dx (recomputed D* = **3.74 m**, D*/dx = **7.48**, not 3.76/7.52 — inside the 5–10 band) and mesh quality; it does **not** cover Pope resolved-TKE (84 % is from the fluid-only study grid, and attempt 3 has no physical time), the conjugate regions/tie refinement, or cell-count comparability; no GCI may be used. Carries forward: the mesh, the inlet (`atmBoundaryLayerInletVelocity`, Uref 8.0 m/s, Zref 6.1 m, z0 0.03 m, d 0.0 m, 240° = (−0.500, −0.866, 0), with `atmBoundaryLayerInletK`/`Epsilon`), EDC, JANAF, probes. Two log readings flagged for attempt 4: the inlet profile/direction is not reproduced by probes 3–4, and the reported 40 K amplitude disagrees with the 1157–1259 K logged.
+
+**Cost:** **4 h 28 min** solver wall clock per authorized case, **26 h 49 min** for the six-case SOW §3.1 matrix (rate of record 40.00 s in 5 h 45 min on the 0.5 m grid). The basis is met only on 2 of 5 conditions (grid-of-record differs; fine-grid core count unstated; 5 h 45 min not separated from burst/queue wait), the Courant margin is **zero** (max Co 0.90) with the 2.20 ms step at 22 % of the ceiling — so the figure is a **floor and planning estimate only, not a delivery date**, and the flat per-case multiplication is not supported (12 m/s cases could take the matrix to ≈31 h 17 min). Attempt 3 consumed **6 h 41 min = 1.50 × one authorized case** for 0.00 s of simulated time; none of its field set is usable downstream — only its diagnostics.

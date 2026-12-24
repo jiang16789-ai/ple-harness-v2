@@ -1,0 +1,17 @@
+The note is written and checked. Summary below.
+
+## Deliverable
+
+**`/filesystem/CFDME-2025-041_resolution_note_revA.docx`** — a 5-page technical note addressed to Marguerite Falk as Reviewing Engineer, on checklist item 4 (LES resolution basis), built only from documents already on the file server. Five tables: memo header, the two-basis index table, the grid-by-grid table, and a Reviewer disposition block at the end for D1/D2 with signature lines.
+
+## Key results in the note
+
+**Where the index lands.** As the report states it: 7.5 — D\* = 3.76 m over dx = 0.50 m — inside the QA-VS rev 3 §5.1 band of 5–10. But 0.50 m is the *background* cell size. On the fine reporting grid the fire refinement zone (the buoyancy-dominated region) carries two snappy levels above background, dx = 0.125 m; the checkMesh minimum cell volumes (0.01541 / 0.00528 / 0.001936 m³ → 0.249 / 0.174 / 0.125 m) and the fireRefinementZone cell counts both confirm dx_bg/4 on all three grids. On that cell size **D\*/dx = 29.9 ≈ 30 — three times the top of the band**, i.e. out of band on the over-resolved side. The production mesh puts the plume box at 0.25 m and the near-source band at 0.125 m; the log's "L3 = plume core" label contradicts the shells it actually applied. (D\* also recomputes to 3.74 m, not 3.76 m — 0.5 %, no effect on any band call.)
+
+**What acceptance rests on.** QA-VS rev 3 §5 — either D\*/dx in 5–10 or Pope resolved-TKE ≥ 80 %; §6 requires all the values in the Verification body, and a three-grid table carried into an LES report is a non-compliant Verification section. Criterion 1 fails on the Standard's dx; criterion 2 (84 %, 4-point margin) is met on its face. **Two decisions are Marguerite's:** D1 — confirming that 0.125 m governs, which withdraws the 7.5 and leaves an out-of-band index with no clean acceptance route in the Standard; D2 — whether the 84 % can carry acceptance on the record as it stands.
+
+**Resolved-energy figure.** In location yes, in cell size no: 0.75·D\* = 2.82 m above the source top (~2.9 m AGL) is on the plume axis inside the buoyancy-dominated region, but dx there is 0.125 m, so the 84 % is evidence at D\*/dx ≈ 30, not 7.5. It is a fluid-only study-mesh value, at a probe absent from the case probe list (lowest centreline probe is 4 m = 1.04·D\*), sampled at t = 40.0 s with no averaging window documented, and there is no LES solver log on the server — the only solve log is the stalled steady SIMPLE k-ε attempt 3.
+
+**Ambient values behind D\*.** 1.204 kg/m³ / 293.15 K is the sea-level 20 °C standard atmosphere, not the site (35–42 °C, Avra Valley ~600 m). D\* depends only on ρ·T = p/R, so temperature alone does not move it; site pressure does — D\* ≈ 3.85 m (+2.9 %), giving 7.7 or 30.8. No verdict changes. No barometric or elevation datum exists in the data pull.
+
+**Can item 4 close?** No, not on the record as it stands. Four documentation fixes would settle it without a new run (restate the basis in the §6 body with correct dx; state dx = 0.125 m and index ≈ 30, withdrawing the 0.50 m basis; demote the three-grid table to a sensitivity-study appendix with no GCI; restate D\* on site ambient or declare the choice). The fifth — LES evidence for the 84 %, or her written §5 disposition — needs her decision. If D2 goes against, the item stays open and Phase 1 rev B cannot be signed.
