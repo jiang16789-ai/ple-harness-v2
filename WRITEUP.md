@@ -1,7 +1,7 @@
 # Budget-capped minimal harness on PLE: 29/29 dev tasks graded, mean 0.345
 
 **Repository:** https://github.com/jiang16789-ai/ple-harness-v2
-**Commit:** `990bb87e126f872a62ed1f6bdd64b38011c7f621`
+**Commit:** `b67f453c89f5214418b595ccb4e9cc4c252e993b`
 
 ## Headline findings
 
